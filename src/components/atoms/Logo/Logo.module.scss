@@ -1,0 +1,54 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+
+  &--sm {
+    font-size: var(--font-size-lg);
+
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &--md {
+    font-size: var(--font-size-xl);
+
+    .icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &--lg {
+    font-size: var(--font-size-2xl);
+
+    .icon {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &--light {
+    color: var(--color-white);
+  }
+
+  &--dark {
+    color: var(--color-text-primary);
+  }
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.text {
+  line-height: 1;
+}
+

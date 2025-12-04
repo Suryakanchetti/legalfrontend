@@ -1,0 +1,25 @@
+.socialButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-3);
+
+  &--google {
+    // Additional Google-specific styles if needed
+  }
+
+  &--microsoft {
+    // Additional Microsoft-specific styles if needed
+  }
+
+  &--apple {
+    // Additional Apple-specific styles if needed
+  }
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
