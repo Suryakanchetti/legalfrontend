@@ -27,18 +27,6 @@ const AuthenticatedLayout = ({ children }: AuthenticatedLayoutProps) => {
   const navigate = useNavigate();
   const user = authService.getStoredUser();
 
-  // Read firm info (stored at login) for sidebar context
-  let firmName: string | null = null;
-  try {
-    const firmStr = localStorage.getItem('firm');
-    if (firmStr) {
-      const firm = JSON.parse(firmStr) as { name?: string };
-      firmName = firm?.name ?? null;
-    }
-  } catch {
-    firmName = null;
-  }
-
   const handleLogout = () => {
     authService.logout();
     navigate('/login');
@@ -48,12 +36,11 @@ const AuthenticatedLayout = ({ children }: AuthenticatedLayoutProps) => {
     <div className={styles.layout}>
       <aside className={styles.sidebar}>
         <div className={styles.sidebarHeader}>
-            <div className={styles.sidebarHeaderContent}>
-              <Logo size="md" variant="light" />
-              {firmName && <span className={styles.firmName}>{firmName}</span>}
-            </div>
+          <div className={styles.sidebarHeaderContent}>
+            <Logo size="md" variant="light" />
+          </div>
         </div>
-        
+
         <nav className={styles.nav}>
           <ul className={styles.navList}>
             {navItems.map((item) => (

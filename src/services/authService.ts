@@ -65,12 +65,12 @@ export const authService = {
                         email: email,
                         username: email.split('@')[0] || 'demo',
                     },
-                    firm: {
-                        id: 1,
-                        name: 'Demo Law Firm',
-                        created_at: new Date().toISOString(),
-                        updated_at: new Date().toISOString(),
-                    },
+                    // firm: {
+                    //     id: 1,
+                    //     name: 'Demo Law Firm',
+                    //     created_at: new Date().toISOString(),
+                    //     updated_at: new Date().toISOString(),
+                    // },
                 };
 
                 // Store tokens and user data
