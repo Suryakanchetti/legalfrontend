@@ -1,4 +1,4 @@
-import { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes } from 'react';
 import { Button } from '@/components/atoms';
 import styles from './SocialButton.module.scss';
 

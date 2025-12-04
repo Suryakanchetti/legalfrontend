@@ -46,11 +46,11 @@ const AuthenticatedLayout = ({ children }: AuthenticatedLayoutProps) => {
 
   return (
     <div className={styles.layout}>
-      {/* Sidebar */}
       <aside className={styles.sidebar}>
         <div className={styles.sidebarHeader}>
             <div className={styles.sidebarHeaderContent}>
               <Logo size="md" variant="light" />
+              {firmName && <span className={styles.firmName}>{firmName}</span>}
             </div>
         </div>
         

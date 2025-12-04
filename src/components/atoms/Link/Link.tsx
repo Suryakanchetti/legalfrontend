@@ -1,4 +1,5 @@
-import { AnchorHTMLAttributes, forwardRef } from 'react';
+import type { AnchorHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
 import styles from './Link.module.scss';
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {

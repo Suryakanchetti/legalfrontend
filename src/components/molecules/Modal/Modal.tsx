@@ -1,4 +1,5 @@
-import { useEffect, ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { useEffect } from 'react';
 import styles from './Modal.module.scss';
 
 export interface ModalProps {

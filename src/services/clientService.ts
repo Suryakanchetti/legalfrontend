@@ -7,6 +7,7 @@ export interface CreateClientRequest {
   name: string;
   email?: string;
   phone?: string;
+  address?: string;
   notes?: string;
 }
 
@@ -15,6 +16,7 @@ export interface UpdateClientRequest {
   name?: string;
   email?: string;
   phone?: string;
+  address?: string;
   notes?: string;
 }
 

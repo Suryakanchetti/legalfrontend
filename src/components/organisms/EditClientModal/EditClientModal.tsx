@@ -1,4 +1,5 @@
-import { useState, FormEvent, useEffect } from 'react';
+import type { FormEvent } from 'react';
+import { useState, useEffect } from 'react';
 import { Modal } from '@/components/molecules';
 import { Button, Input } from '@/components/atoms';
 import { useClients } from '@/contexts';
@@ -15,23 +16,18 @@ export interface EditClientModalProps {
 const EditClientModal = ({ isOpen, onClose, client }: EditClientModalProps) => {
   const { updateClient } = useClients();
   const [isUpdating, setIsUpdating] = useState(false);
-  const [formData, setFormData] = useState<UpdateClientRequest>({
-    reference: '',
-    name: '',
-    email: '',
-    phone: '',
-    notes: '',
-  });
+  const [formData, setFormData] = useState<UpdateClientRequest>({});
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (client) {
       setFormData({
-        reference: client.reference || '',
-        name: client.name || '',
-        email: client.email || '',
-        phone: client.phone || '',
-        notes: client.notes || '',
+        reference: client.reference,
+        name: client.name,
+        email: client.email,
+        phone: client.phone,
+        notes: client.notes,
+        address: client.address,
       });
       setFormErrors({});
     }
@@ -65,7 +61,7 @@ const EditClientModal = ({ isOpen, onClose, client }: EditClientModalProps) => {
   };
 
   const handleClose = () => {
-    setFormData({ name: '', email: '', phone: '', address: '' });
+    setFormData({});
     setFormErrors({});
     onClose();
   };

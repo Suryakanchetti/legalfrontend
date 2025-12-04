@@ -20,7 +20,7 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleLogin = async (email: string, password: string, rememberMe: boolean) => {
+  const handleLogin = async (email: string, password: string) => {
     setIsLoading(true);
     setError(null);
     try {
@@ -46,11 +46,6 @@ const Login = () => {
     }
   };
 
-  const handleGoogleLogin = () => {
-    // TODO: Implement Google OAuth
-    console.log('Google login clicked');
-  };
-
   return (
     <div className={styles.loginPage}>
       <SplitLayout
@@ -66,7 +61,6 @@ const Login = () => {
         right={
           <LoginForm
             onSubmit={handleLogin}
-            onGoogleLogin={handleGoogleLogin}
             isLoading={isLoading}
             error={error}
           />

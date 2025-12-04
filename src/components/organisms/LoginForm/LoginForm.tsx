@@ -5,8 +5,7 @@ import { Divider } from '@/components/molecules';
 import styles from './LoginForm.module.scss';
 
 export interface LoginFormProps {
-  onSubmit?: (email: string, password: string, rememberMe: boolean) => void;
-  onGoogleLogin?: () => void;
+  onSubmit?: (email: string, password: string) => void;
   isLoading?: boolean;
   error?: string | null;
   className?: string;
@@ -14,14 +13,12 @@ export interface LoginFormProps {
 
 const LoginForm = ({
   onSubmit,
-  onGoogleLogin,
   isLoading = false,
   error: apiError = null,
   className = '',
 }: LoginFormProps) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(true);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
   const validate = () => {
@@ -46,7 +43,7 @@ const LoginForm = ({
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (validate() && onSubmit) {
-      onSubmit(email, password, rememberMe);
+      onSubmit(email, password);
     }
   };
 
@@ -89,12 +86,6 @@ const LoginForm = ({
         )}
 
         <div className={styles.options}>
-          {/* <Toggle
-            id="remember-me"
-            label="Remember sign in details"
-            checked={rememberMe}
-            onChange={(e) => setRememberMe(e.target.checked)}
-          /> */}
           <Link href="/forgot-password" variant="primary" size="sm">
             Forgot password?
           </Link>
